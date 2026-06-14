@@ -1,38 +1,58 @@
+/**
+ * cumplimiento del principio de sustitución de liskov (lsp)
+ * 
+ * todas las clases de vehículos extienden de la clase abstracta vehicle.
+ * vehiclemanager ahora puede tratar a cualquier vehículo de forma uniforme.
+ * cualquier subclase de vehicle puede sustituir a la clase base sin romper el programa
+ * y sin necesidad de usar condicionales instanceof.
+ */
 
-export class Tesla { constructor(public model: string) {} }
-export class Audi  { constructor(public model: string) {} }
-export class Toyota{ constructor(public model: string) {} }
-export class Honda { constructor(public model: string) {} }
-export class Ford  { constructor(public model: string) {} }
+export abstract class Vehicle {
+    constructor(public model: string) {}
+    // contrato obligatorio para todas las subclases
+    abstract getDetails(): string;
+}
+
+export class Tesla extends Vehicle {
+    getDetails() { return `${this.model}: Carga eléctrica al 100%`; }
+}
+export class Audi extends Vehicle {
+    getDetails() { return `${this.model}: Tracción Quattro activada`; }
+}
+export class Toyota extends Vehicle {
+    getDetails() { return `${this.model}: Motor híbrido listo`; }
+}
+export class Honda extends Vehicle {
+    getDetails() { return `${this.model}: VTEC activado`; }
+}
+export class Ford extends Vehicle {
+    getDetails() { return `${this.model}: Built Tough`; }
+}
 
 export class VehicleManager {
 
     /**
-     * VIOLACIÓN: Este método rompe LSP y OCP. 
-     * Si agregamos una nueva marca (ej. Volvo), debemos venir aquí a agregar otro 'if' o 'case'.
-     * Además, no podemos tratar a todos los vehículos por igual.
+     * cumple lsp: el método acepta una lista de la clase base vehicle
+     * y confía en que todas las subclases implementan correctamente getdetails.
      */
-    static printVehicleDetails( vehicles: (Tesla | Audi | Toyota | Honda | Ford)[] ) {
+    static printVehicleDetails( vehicles: Vehicle[] ) {
         
         vehicles.forEach( vehicle => {
-
-            if( vehicle instanceof Tesla ) {
-                console.log('Tesla Model:', vehicle.model, 'Carga eléctrica al 100%');
-            }
-            if( vehicle instanceof Audi ) {
-                console.log('Audi Model:', vehicle.model, 'Tracción Quattro activada');
-            }
-            if( vehicle instanceof Toyota ) {
-                console.log('Toyota Model:', vehicle.model, 'Motor híbrido listo');
-            }
-            if( vehicle instanceof Honda ) {
-                console.log('Honda Model:', vehicle.model, 'VTEC activado');
-            }
-            if( vehicle instanceof Ford ) {
-                console.log('Ford Model:', vehicle.model, 'Built Tough');
-            }
-
+            console.log(vehicle.constructor.name, vehicle.getDetails());
         });
     }
 
 }
+
+// ejemplo de uso para la presentación
+export const runLSP = () => {
+    const vehicles = [
+        new Tesla('Model 3'),
+        new Audi('A4'),
+        new Toyota('Corolla'),
+        new Honda('Civic'),
+        new Ford('F-150'),
+    ];
+
+    VehicleManager.printVehicleDetails(vehicles);
+};
