@@ -28,4 +28,11 @@
 
 *   **Respuesta:** Mediante la segregación de interfaces. En lugar de tener una interfaz única `Bird` con todos los métodos (`fly`, `swim`, `eat`), creamos interfaces granulares. La clase `Penguin` solo implementa las interfaces `Bird` (para comer) y `SwimmingBird`. Al no implementar la interfaz `FlyingBird`, el método `fly()` no existe para el pingüino, eliminando el riesgo de llamadas accidentales o la necesidad de lanzar excepciones por falta de capacidad.
 
+
+## 5. Inversión de Dependencias (DIP)
+
+**Reflexión:** ¿Qué tan fácil es inyectar un "MockDatabase" para pruebas unitarias ahora?
+
+*   **Respuesta:** Es sumamente sencillo. Gracias a que `PostService` depende de la abstracción `PostProvider` y recibe la dependencia por el constructor, podemos crear una clase `MockDatabase` en nuestros tests que herede de `PostProvider` y pasarla como argumento al instanciar el servicio. No necesitamos modificar el código de producción para probarlo con datos controlados.
+
 ---
