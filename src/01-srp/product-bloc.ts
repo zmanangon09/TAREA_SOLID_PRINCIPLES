@@ -4,28 +4,67 @@ interface Product {
     name: string;
 }
 
-export class ProductBloc {
+/**
+ * cumplimiento del principio de responsabilidad única (srp)
+ * 
+ * ahora las responsabilidades están claramente separadas en clases distintas.
+ * productservice se encarga únicamente de la persistencia de datos.
+ * mailer se encarga exclusivamente del envío de notificaciones.
+ * productbloc actúa como un orquestador que no conoce los detalles internos de cada servicio.
+ */
 
+// clase encargada únicamente de la lógica de persistencia
+class ProductService {
     private products: Product[] = [];
 
-    // Responsabilidad 1: Carga de productos (Lógica de Negocio/Persistencia)
     loadProduct(id: number) {
         console.log(`Cargando producto con ID: ${id} desde el inventario del parque...`);
-        // Simulación de carga
         return this.products.find(p => p.id === id);
     }
 
-    // Responsabilidad 2: Guardado de productos (Lógica de Persistencia)
     saveProduct(product: Product) {
         console.log(`Guardando el producto ${product.name} en la base de datos de la reserva...`);
         this.products.push(product);
     }
+}
 
-    // Responsabilidad 3: Envío de notificaciones (Servicio de Infraestructura)
-    // ESTA ES LA VIOLACIÓN: El Bloc no debería saber CÓMO enviar correos electrónicos.
+// clase encargada exclusivamente de la infraestructura de correos
+class Mailer {
     notifyCustomer(email: string, message: string) {
         console.log(`[Mailer] Enviando correo a ${email}: ${message}`);
-        // Lógica directa de envío de correo acoplada aquí
+    }
+}
+
+export class ProductBloc {
+    private productService: ProductService;
+    private mailer: Mailer;
+
+    // inyección de servicios para mantener la clase enfocada en su rol de controlador
+    constructor(productService: ProductService, mailer: Mailer) {
+        this.productService = productService;
+        this.mailer = mailer;
     }
 
+    loadProduct(id: number) {
+        return this.productService.loadProduct(id);
+    }
+
+    saveProduct(product: Product) {
+        this.productService.saveProduct(product);
+    }
+
+    notifyCustomer(email: string, message: string) {
+        this.mailer.notifyCustomer(email, message);
+    }
 }
+
+// ejemplo de uso para la presentación
+export const runSRP = () => {
+    const productService = new ProductService();
+    const mailer = new Mailer();
+    const productBloc = new ProductBloc(productService, mailer);
+
+    productBloc.saveProduct({ id: 1, name: 'Gorra de la Reserva' });
+    productBloc.loadProduct(1);
+    productBloc.notifyCustomer('visitante@ejemplo.com', 'Gracias por su compra en la tienda de la reserva.');
+};

@@ -1,14 +1,10 @@
-# Proyecto para practicar
+# Bitácora de Reflexión - SOLID Principles
 
-Este es un proyecto de Vanilla TypeScript en Vite, para trabajar los ejercicios sobre Principios SOLID y CleanCode.
+## 1. Responsabilidad Única (SRP)
 
-Clonar o descargar el proyecto y luego:
+**Reflexión:** ¿Qué pasaría si mañana decidimos notificar por WhatsApp en lugar de Email? ¿Cuántas clases tendrías que modificar ahora vs. antes?
 
-```
-npm install
-```
+*   **Antes:** Tendríamos que modificar directamente la clase `ProductBloc`, la cual ya tenía demasiadas responsabilidades (gestión de inventario y lógica de notificación). Esto aumentaba el riesgo de introducir errores en la lógica de productos al cambiar algo del sistema de notificaciones.
+*   **Ahora:** Solo tendríamos que crear una nueva clase (ej. `WhatsAppService`) o modificar la clase `Mailer` (o mejor aún, una abstracción de notificaciones). La clase `ProductBloc` permanece intacta ya que solo delega la función a un servicio especializado.
 
-Para ejecutar el proyecto, simplemente ejecuten
-```
-npm run dev
-```
+---
