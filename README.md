@@ -14,4 +14,11 @@
 
 *   **Respuesta:** Sería extremadamente rápido. Solo necesitaríamos modificar la clase `HttpClient` para reemplazar la implementación de `axios` por `fetch`. Como todos los servicios (`NewsService`, `PhotosService`) dependen de `HttpClient` y no de `axios` directamente, no tendríamos que tocar ni una sola línea de código en los servicios de negocio.
 
+
+## 3. Sustitución de Liskov (LSP)
+
+**Reflexión:** Si la reserva adquiere un "Dron", ¿podría tu manager procesarlo sin añadir nuevos if/else?
+
+*   **Respuesta:** Sí, totalmente. Solo tendríamos que crear una nueva clase `Drone` que herede de la clase abstracta `Vehicle` e implemente su método `getDetails()`. El `VehicleManager` está diseñado para trabajar con la abstracción `Vehicle`, por lo que procesará el nuevo objeto `Drone` automáticamente sin necesidad de modificar su lógica interna ni añadir condicionales.
+
 ---
