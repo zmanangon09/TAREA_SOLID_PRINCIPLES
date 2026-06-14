@@ -21,4 +21,11 @@
 
 *   **Respuesta:** Sí, totalmente. Solo tendríamos que crear una nueva clase `Drone` que herede de la clase abstracta `Vehicle` e implemente su método `getDetails()`. El `VehicleManager` está diseñado para trabajar con la abstracción `Vehicle`, por lo que procesará el nuevo objeto `Drone` automáticamente sin necesidad de modificar su lógica interna ni añadir condicionales.
 
+
+## 4. Segregación de Interfaz (ISP)
+
+**Reflexión:** ¿Cómo evita tu diseño que un "Pingüino" tenga un método fly() que lance errores?
+
+*   **Respuesta:** Mediante la segregación de interfaces. En lugar de tener una interfaz única `Bird` con todos los métodos (`fly`, `swim`, `eat`), creamos interfaces granulares. La clase `Penguin` solo implementa las interfaces `Bird` (para comer) y `SwimmingBird`. Al no implementar la interfaz `FlyingBird`, el método `fly()` no existe para el pingüino, eliminando el riesgo de llamadas accidentales o la necesidad de lanzar excepciones por falta de capacidad.
+
 ---
